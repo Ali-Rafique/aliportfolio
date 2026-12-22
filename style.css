@@ -47,12 +47,43 @@ nav ul li {
 nav ul li a {
     text-decoration: none;
     color: #999;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
 }
 
-nav ul li a:hover {
+nav ul li a:hover,
+nav ul li a:focus-visible {
     color: #00d9ff;
-    font-size: 1.04rem;
+}
+
+nav ul li a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+        padding: 16px 8px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav ul li {
+        margin: 0;
+    }
+
+    nav ul li a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 10px;
+    }
 }
 
 main {
